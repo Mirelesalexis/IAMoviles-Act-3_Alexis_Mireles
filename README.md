@@ -16,3 +16,7 @@
 - `lib/LasPaginas/bebidas.dart`: Vista de bebidas.
 - `lib/LasPaginas/comida.dart`: Vista de complementos.
 - `lib/LasPaginas/sucursales.dart`: Vista de ubicaciones.
+
+<img width="483" height="807" alt="image" src="https://github.com/user-attachments/assets/8b266284-dad9-42eb-bf1e-b7591eaa5e75" />
+<img width="479" height="793" alt="image" src="https://github.com/user-attachments/assets/e494759b-2696-4463-9b11-0678783911c1" />
+
