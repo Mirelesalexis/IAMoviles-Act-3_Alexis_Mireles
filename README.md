@@ -1,6 +1,6 @@
 # Domino's Pizza App - Flutter
 
-## Prompt para generación de App (Archivo único)
+## Prompt para generación de App 
 "Genera un código de Flutter en un solo archivo main.dart que contenga:
 1. Un Drawer con UserAccountsDrawerHeader usando colores corporativos (#E31837 para el header y #005491 para el AppBar).
 2. El header debe incluir un CircleAvatar con el logo de Domino's, nombre de la empresa, dirección, teléfono y correo, todo con texto en color blanco.
