@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+// Asegúrate de que estos archivos existan en tu carpeta LasPaginas
 import 'LasPaginas/pizzas.dart';
 import 'LasPaginas/bebidas.dart';
 import 'LasPaginas/comida.dart';
@@ -14,7 +15,6 @@ class DominosApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: "Domino's App",
-      // Configuración de Rutas Nombradas
       initialRoute: '/',
       routes: {
         '/': (context) => const PantallaInicio(),
@@ -34,8 +34,8 @@ class PantallaInicio extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Domino's Pizza - Inicio", style: TextStyle(color: Colors.white)),
-        backgroundColor: const Color(0xFF005491), // Azul Domino's
+        title: const Text("Domino's Pizza", style: TextStyle(color: Colors.white)),
+        backgroundColor: const Color(0xFF005491), // Azul oficial
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       drawer: Drawer(
@@ -43,24 +43,33 @@ class PantallaInicio extends StatelessWidget {
           padding: EdgeInsets.zero,
           children: [
             UserAccountsDrawerHeader(
-              decoration: const BoxDecoration(color: Color(0xFFE31837)), // Rojo Domino's
+              decoration: const BoxDecoration(color: Color(0xFFE31837)), // Rojo oficial
+              currentAccountPicture: const CircleAvatar(
+                backgroundColor: Colors.white,
+                backgroundImage: NetworkImage(
+                  'https://raw.githubusercontent.com/Mirelesalexis/imagen-dominos/refs/heads/main/Icono%20Dominos.png',
+                ),
+              ),
               accountName: const Text(
                 "Domino's Pizza",
                 style: TextStyle(
-                  fontWeight: FontWeight.bold, 
-                  color: Colors.white, // Letras blancas
-                  fontSize: 18
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 18,
                 ),
               ),
-              accountEmail: const Text(
-                "sucursal.centro@dominos.com\nTel: 800-366-4667\nAv. Reforma #456, Col. Centro",
-                style: TextStyle(color: Colors.white), // Letras blancas
-              ),
-              currentAccountPicture: const CircleAvatar(
-                backgroundColor: Colors.white,
-                backgroundImage: AssetImage(
-                  'assets/images/icono_dominos.png',
-                ),
+              // CORRECCIÓN: Usamos Column para que el texto no se corte
+              accountEmail: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: const [
+                  Text("sucursal.centro@dominos.com", 
+                    style: TextStyle(color: Colors.white, fontSize: 12)),
+                  Text("Tel: 800-366-4667", 
+                    style: TextStyle(color: Colors.white, fontSize: 12)),
+                  Text("Av. Reforma #456, Col. Centro", 
+                    style: TextStyle(color: Colors.white, fontSize: 12)),
+                ],
               ),
             ),
             _crearItem(context, Icons.local_pizza, "Pizzas", '/pizzas'),
@@ -71,17 +80,7 @@ class PantallaInicio extends StatelessWidget {
         ),
       ),
       body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.restaurant_menu, size: 100, color: Color(0xFF005491)),
-            SizedBox(height: 20),
-            Text(
-              "Bienvenido a la App Oficial",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
+        child: Text("Bienvenido a la App Oficial", style: TextStyle(fontSize: 18)),
       ),
     );
   }
@@ -89,10 +88,10 @@ class PantallaInicio extends StatelessWidget {
   ListTile _crearItem(BuildContext context, IconData icono, String nombre, String ruta) {
     return ListTile(
       leading: Icon(icono, color: const Color(0xFF005491)),
-      title: Text(nombre, style: const TextStyle(fontSize: 16)),
+      title: Text(nombre),
       onTap: () {
-        Navigator.pop(context); // Cierra el Drawer
-        Navigator.pushNamed(context, ruta); // Navega por nombre
+        Navigator.pop(context); // Cierra el drawer
+        Navigator.pushNamed(context, ruta);
       },
     );
   }
